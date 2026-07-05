@@ -1,0 +1,5 @@
+# Optional real LLM provider SDKs (lazy-imported by app/integrations/llm.py).
+# Install only the one you configure via WELLIO_LLM_PROVIDER.
+#   pip install -r requirements-llm.txt   # (or a single line below)
+anthropic>=0.40.0
+openai>=1.55.0

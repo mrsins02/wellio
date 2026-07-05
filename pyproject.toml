@@ -1,0 +1,76 @@
+[project]
+name = "wellio-back"
+version = "0.1.0"
+description = "Wellio - AI-first Personal Health Assistant (backend)"
+readme = "README.md"
+requires-python = ">=3.13"
+license = { text = "PolyForm-Noncommercial-1.0.0 WITH Wellio-Additional-Terms" }
+authors = [{ name = "Wellio Engineering" }]
+
+# Package dependencies are declared in requirements files (the authoritative
+# source), not here:
+#   requirements.txt       — runtime
+#   requirements-dev.txt    — dev & test tooling
+#   requirements-llm.txt    — optional LLM provider SDKs
+# This file keeps only project metadata and tool configuration.
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["app"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py313"
+src = ["app", "tests"]
+
+[tool.ruff.lint]
+select = [
+    "E",   # pycodestyle errors
+    "W",   # pycodestyle warnings
+    "F",   # pyflakes
+    "I",   # isort
+    "B",   # flake8-bugbear
+    "C4",  # flake8-comprehensions
+    "UP",  # pyupgrade
+    "N",   # pep8-naming
+    "ASYNC",
+    "S",   # flake8-bandit
+    "T20", # flake8-print (no print)
+]
+ignore = [
+    "S101",  # assert (allowed in tests)
+    "B008",  # function call in default arg (FastAPI Depends idiom)
+    "UP046", # keep explicit Generic[T] base for pydantic/runtime compatibility
+    "UP047", # keep explicit generic function typing
+]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/**" = ["S", "S105", "S106"]
+"app/database/migrations/**" = ["E501"]
+
+[tool.mypy]
+python_version = "3.13"
+strict = true
+plugins = ["pydantic.mypy"]
+disallow_untyped_defs = true
+warn_return_any = true
+warn_unused_ignores = true
+ignore_missing_imports = true
+exclude = ["app/database/migrations/versions/"]
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+testpaths = ["tests"]
+# Make the ``app`` package importable without installing it, so a plain
+# ``pip install -r requirements-dev.txt`` is enough to run the suite.
+pythonpath = ["."]
+addopts = "-ra -q --strict-markers"
+filterwarnings = ["error::DeprecationWarning"]
+
+[tool.coverage.run]
+branch = true
+source = ["app"]
+omit = ["app/database/migrations/*", "app/main.py"]

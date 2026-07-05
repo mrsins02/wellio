@@ -1,0 +1,31 @@
+# Wellio backend — runtime dependencies.
+# Authoritative package list for the backend (used by Docker and local installs):
+#   pip install -r requirements.txt
+# Dev/test tools live in requirements-dev.txt; optional LLM SDKs in requirements-llm.txt.
+
+# --- Web framework / server ---
+fastapi>=0.115.0
+uvicorn[standard]>=0.32.0
+gunicorn>=23.0.0
+python-multipart>=0.0.12
+
+# --- Validation / settings ---
+pydantic>=2.9.0
+pydantic-settings>=2.5.0
+email-validator>=2.2.0
+
+# --- Database ---
+sqlalchemy[asyncio]>=2.0.35
+asyncpg>=0.30.0          # async driver (application runtime)
+psycopg[binary]>=3.2.0   # sync driver (used by Alembic migrations)
+alembic>=1.13.0
+
+# --- Cache / rate limiting ---
+redis>=5.1.0
+
+# --- Security ---
+argon2-cffi>=23.1.0
+pyjwt>=2.9.0
+
+# --- Logging ---
+structlog>=24.4.0
